@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#0c0a14"/>
+<meta property="og:title" content="🔮 銘柄占い by @TradeTarzan"/>
+<meta property="og:description" content="20問で投資家DNAと運命の銘柄がわかる"/>
+<title>🔮 銘柄占い</title>
+<style>body{margin:0;background:#0c0a14;}</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+<script type="text/babel">
+const {useState} = React;
+
+
+const _R=[["3902","メディカル・データ・",14],["5801","古河電気工業",31],["285A","キオクシアホールディ",30],["5802","住友電気工業",31],["6787","メイコー",30],["1515","日鉄鉱業",26],["6330","東洋エンジニアリング",13],["6278","ユニオンツール",15],["6871","日本マイクロニクス",30],["4062","イビデン",30],["4004","レゾナック・ホールデ",9],["7826","フルヤ金属",0],["5706","三井金属",31],["6590","芝浦メカトロニクス",30],["5713","住友金属鉱山",31],["6703","沖電気工業",30],["8050","セイコーグループ",20],["7003","三井Ｅ＆Ｓ",15],["6961","エンプラス",30],["6407","ＣＫＤ",15],["6134","ＦＵＪＩ",15],["7456","松田産業",11],["5803","フジクラ",31],["6857","アドバンテスト",30],["7735","ＳＣＲＥＥＮホールデ",30],["7013","ＩＨＩ",15],["5711","三菱マテリアル",31],["8237","松屋",12],["6376","日機装",20],["6269","三井海洋開発",15],["4186","東京応化工業",9],["6323","ローツェ",15],["8015","豊田通商",11],["1801","大成建設",13],["8002","丸紅",11],["7729","東京精密",20],["6525","ＫＯＫＵＳＡＩ　ＥＬ",30],["7012","川崎重工業",23],["6999","ＫＯＡ",30],["7182","ゆうちょ銀行",27],["8802","三菱地所",6],["5333","日本碍子",2],["6146","ディスコ",15],["6622","ダイヘン",30],["6101","ツガミ",15],["3186","ネクステージ",12],["2768","双日",11],["6471","日本精工",15],["1803","清水建設",13],["6728","アルバック",30],["6503","三菱電機",30],["6361","荏原製作所",15],["6976","太陽誘電",30],["5101","横浜ゴム",3],["6368","オルガノ",15],["5471","大同特殊鋼",25],["5393","ニチアス",2],["4384","ラクスル",14],["7762","シチズン時計",20],["6674","ジーエス・ユアサ　コ",30],["8031","三井物産",11],["8035","東京エレクトロン",30],["6856","堀場製作所",30],["6305","日立建機",15],["8058","三菱商事",11],["6754","アンリツ",30],["8830","住友不動産",6],["1802","大林組",13],["1812","鹿島建設",13],["6302","住友重機械工業",15],["3288","オープンハウスグルー",6],["6920","レーザーテック",30],["6301","小松製作所",15],["6326","クボタ",15],["7011","三菱重工業",15],["6963","ローム",30],["8053","住友商事",11],["6504","富士電機",30],["8591","オリックス",1],["6383","ダイフク",15],["6592","マブチモーター",30],["9532","大阪瓦斯",29],["6113","アマダ",15],["6723","ルネサスエレクトロニ",30],["8012","長瀬産業",11],["8354","ふくおかフィナンシャ",27],["8331","千葉銀行",27],["6841","横河電機",30],["6981","村田製作所",30],["4503","アステラス製薬",10],["4507","塩野義製薬",10],["4528","小野薬品工業",10],["2802","味の素",32],["6971","京セラ",30],["6370","栗田工業",15],["4021","日産化学",9],["3436","ＳＵＭＣＯ",24],["7453","良品計画",12],["1332","ニッスイ",16],["6752","パナソニック　ホール",30],["1605","ＩＮＰＥＸ",26],["4401","ＡＤＥＫＡ",9],["5105","ＴＯＹＯ　ＴＩＲＥ",3],["8411","みずほフィナンシャル",27],["9531","東京瓦斯",29],["5344","ＭＡＲＵＷＡ",2],["6954","ファナック",30],["6481","ＴＨＫ",15],["6951","日本電子",30],["6273","ＳＭＣ",15],["5444","大和工業",25],["9962","ミスミグループ本社",11],["7581","サイゼリヤ",12],["4530","久光製薬",10],["5991","日本発條",24],["8601","大和証券グループ本社",22],["6013","タクマ",15],["6875","メガチップス",30],["9936","王将フードサービス",12],["3407","旭化成",9],["5020","ＥＮＥＯＳホールディ",18],["8804","東京建物",6],["4549","栄研化学",10],["8078","阪和興業",11],["3655","ブレインパッド",14],["7242","カヤバ",23],["5334","日本特殊陶業",2],["5975","東プレ",24],["1721","コムシスホールディン",13],["4061","デンカ",9],["8707","岩井コスモホールディ",22],["7246","プレス工業",23]];
+const _SC=["その他製品","その他金融業","ガラス・土石製品","ゴム製品","サービス業","パルプ・紙","不動産業","保険業","倉庫・運輸関連業","化学","医薬品","卸売業","小売業","建設業","情報・通信業","機械","水産・農林業","海運業","石油・石炭製品","空運業","精密機器","繊維製品","証券、商品先物取引業","輸送用機器","金属製品","鉄鋼","鉱業","銀行業","陸運業","電気・ガス業","電気機器","非鉄金属","食料品"];
+const ST=_R.map(r=>({c:r[0],n:r[1],sc:_SC[r[2]]}));
+const EL_SEC={"火":["化学","情報・通信業","電気機器","輸送用機器","石油・石炭製品","空運業","証券、商品先物取引業"],"土":["不動産業","建設業","陸運業","倉庫・運輸関連業","ガラス・土石製品","ゴム製品","鉱業"],"金":["銀行業","保険業","その他金融業","機械","鉄鋼","非鉄金属","金属製品","精密機器"],"水":["食料品","医薬品","電気・ガス業","海運業","水産・農林業"],"木":["サービス業","小売業","卸売業","繊維製品","パルプ・紙","その他製品"]};
+
+const QS=[
+{q:"注目していた銘柄がじわじわ上昇中。今日も+3%。あなたの行動は？",cat:"エントリー",o:[{t:"上がってるうちに乗る。待ってたら置いていかれる",e:"火"},{t:"投資仲間に聞いて色んな視点を集めてから決める",e:"木"},{t:"自分の買い条件を満たすまでは手を出さない",e:"土"},{t:"この上昇が一時的か持続的か、まず理由を考える",e:"水"},{t:"チャートの形と売買の勢いを確認してから判断",e:"金"}]},
+{q:"100万円を投資に回す。一括で入れるか、分けるか？",cat:"エントリー",o:[{t:"相場の雰囲気を見ながらペースを変えたい",e:"水"},{t:"チャンスは今。一括で入れる",e:"火"},{t:"経験者のやり方を参考にして決めたい",e:"木"},{t:"毎月コツコツ。時間分散でリスクを下げる",e:"土"},{t:"どちらが有利か過去データで確かめる",e:"金"}]},
+{q:"友人が「この株、絶対上がるよ」と熱心に勧めてきた",cat:"エントリー",o:[{t:"ありがたいけど人の推奨では買わない",e:"土"},{t:"面白そう！まず少しだけ買ってみる",e:"火"},{t:"その友人の根拠と投資歴を詳しく聞く",e:"木"},{t:"自分の選定基準に合うかどうかで判断する",e:"金"},{t:"自分でも調べて納得できたら検討する",e:"水"}]},
+{q:"新規上場した話題の企業。初日に株価が公開価格の2倍に",cat:"エントリー",o:[{t:"この勢いに乗りたい。明日の寄りで買う",e:"火"},{t:"話題株には手を出さない。冷めてからでいい",e:"土"},{t:"過熱感はあるが事業内容次第では面白い",e:"水"},{t:"SNSやニュースで評判をしっかり調べてから",e:"木"},{t:"同業他社と比べて割高すぎないか確認する",e:"金"}]},
+{q:"持ち株が買値から+50%に。ここからどうする？",cat:"利確と損切り",o:[{t:"半分売って利益を確保。残りで上を狙う",e:"水"},{t:"他の投資家がどうしてるか参考にして決める",e:"木"},{t:"まだ伸びるはず。全力ホールド",e:"火"},{t:"最初に決めた目標価格に達したか確認する",e:"金"},{t:"ルール通りに売る。欲張らない",e:"土"}]},
+{q:"買った翌日にいきなり-8%。最初に頭に浮かぶことは？",cat:"利確と損切り",o:[{t:"「なぜ下がった？」まず原因を知りたい",e:"水"},{t:"「想定内。損切りラインはもう決めてある」",e:"土"},{t:"「他の人はどうしてる？」反応を見たい",e:"木"},{t:"怖い。これ以上下がる前に売りたい",e:"火"},{t:"この下がり方が一時的な振れなのか見極めたい",e:"金"}]},
+{q:"損切りした翌日にその株が急反発。元値以上に。どう思う？",cat:"利確と損切り",o:[{t:"くそっ…買い直す！まだ間に合う",e:"火"},{t:"仕方ない。ルール通りにやった結果だから",e:"土"},{t:"同じ経験をした人がどう乗り越えたか知りたい",e:"木"},{t:"次は損切りの位置を少し調整してみよう",e:"水"},{t:"損切り位置が最適だったかデータで検証する",e:"金"}]},
+{q:"3ヶ月間ずっと負け続け。今のあなたの心境は？",cat:"メンタル",o:[{t:"悔しい。次こそ取り返してやる",e:"火"},{t:"一度休んで、やり方を見直す時期だ",e:"土"},{t:"勝ってる人に話を聞きに行きたい",e:"木"},{t:"負けのパターンを分析してやり方を変えよう",e:"水"},{t:"何が間違っていたか冷静に振り返りたい",e:"金"}]},
+{q:"含み損の銘柄。「いつか戻る」と半年持っている。どうする？",cat:"メンタル",o:[{t:"買った理由がまだ有効か改めて確認する",e:"水"},{t:"信じて持つ。売ったら本当の負けだ",e:"火"},{t:"同じ銘柄を持ってる人の判断も聞いてみる",e:"木"},{t:"ルール上の損切りラインを超えてるなら売る",e:"土"},{t:"今この株を持ってない前提で買いたいか自問する",e:"金"}]},
+{q:"相場が気になって夜眠れない。あなたの対処法は？",cat:"メンタル",o:[{t:"気になるのは仕方ない。朝イチで対処する",e:"火"},{t:"ポジションサイズを落として気にならないレベルに",e:"土"},{t:"なぜ不安か原因を書き出して整理する",e:"水"},{t:"同じ悩みを持つ仲間に話を聞いてもらう",e:"木"},{t:"不安＝リスク取りすぎの証拠。適正量を再計算",e:"金"}]},
+{q:"日経平均が1日で1000円以上の急落。あなたの行動は？",cat:"相場急変",o:[{t:"チャンス！安くなった銘柄を買いに行く",e:"火"},{t:"自分の持ち株だけ確認して、あとは触らない",e:"土"},{t:"急落の原因を確認して一時的か長期的か判断",e:"水"},{t:"ニュースやSNSで市場全体の空気を確認する",e:"木"},{t:"過去の似た急落がどう回復したか振り返る",e:"金"}]},
+{q:"決算で売上は良かったが利益が予想を下回った。持ち株だ",cat:"相場急変",o:[{t:"利益が悪い＝即売り。迷わず対応する",e:"火"},{t:"事前に決めた基準に照らし合わせて判断",e:"土"},{t:"売上が伸びてるなら来期の回復に期待できるかも",e:"水"},{t:"アナリストや他の投資家の反応も見てから",e:"木"},{t:"利益率の変化が一時要因か構造的か精査する",e:"金"}]},
+{q:"投資の情報源として一番信頼できるのは？",cat:"情報と判断",o:[{t:"信頼できる投資仲間の意見",e:"木"},{t:"値動きそのもの。株価の動きが全てを語る",e:"火"},{t:"自分で決めた投資ルール",e:"土"},{t:"企業の決算発表や業績の中身",e:"水"},{t:"自分で計算した企業の価値",e:"金"}]},
+{q:"自分の判断と、尊敬する投資家の判断が真逆。どうする？",cat:"情報と判断",o:[{t:"自分を信じる。結果がどうなっても後悔しない",e:"火"},{t:"その人に直接聞いて判断の裏にある考えを知りたい",e:"木"},{t:"当初の計画を変えない。ブレたくない",e:"土"},{t:"両方の根拠を比べて筋が通る方を選ぶ",e:"水"},{t:"どちらが成功する確率が高いか冷静に考える",e:"金"}]},
+{q:"1銘柄に最大いくらまで投資する？",cat:"投資哲学",o:[{t:"資金の半分以上いける。確信があれば全力",e:"火"},{t:"資金の20%まで。それ以上はルール違反",e:"土"},{t:"その時の確信度と相場環境で柔軟に変える",e:"水"},{t:"他の投資家のポジションサイズも参考にする",e:"木"},{t:"過去の勝率とリスクリワード比から最適額を計算",e:"金"}]},
+{q:"投資で最も大切なものは？",cat:"投資哲学",o:[{t:"柔軟性。相場は常に変わる",e:"水"},{t:"度胸と決断力。チャンスは一瞬",e:"火"},{t:"情報と人脈。一人では見えないものがある",e:"木"},{t:"規律と忍耐。ルールを守り続ける力",e:"土"},{t:"冷静さ。感情を排除して考える力",e:"金"}]},
+{q:"理想の投資スタイルは？",cat:"投資哲学",o:[{t:"仲間と情報共有しながら一緒に成長する",e:"木"},{t:"短期で回して利益を積み重ねる",e:"火"},{t:"良い銘柄をじっくり長期で持つ",e:"土"},{t:"相場の流れに合わせて臨機応変に",e:"水"},{t:"判断基準を決めて感情を排除する",e:"金"}]},
+{q:"10年後、投資家としてどうなりたい？",cat:"将来像",o:[{t:"大きく資産を増やして自由を手に入れたい",e:"火"},{t:"安定した配当収入で経済的に自由でいたい",e:"土"},{t:"どんな相場でも対応できる万能型になりたい",e:"水"},{t:"投資の魅力を発信して影響力を持ちたい",e:"木"},{t:"自分だけの投資手法を完成させたい",e:"金"}]},
+{q:"投資の勉強は何でしている？",cat:"自己認識",o:[{t:"実践が最高の教科書。お金を入れて学ぶ",e:"火"},{t:"投資本を読んで体系的に学ぶ",e:"土"},{t:"色々な手法を試して合うものを探す",e:"水"},{t:"セミナーや勉強会で人から直接学ぶ",e:"木"},{t:"過去の自分の売買データを分析して学ぶ",e:"金"}]},
+{q:"今日、投資で一番改善したいことは？",cat:"自己認識",o:[{t:"新しい手法や考え方を柔軟に取り入れたい",e:"水"},{t:"もっと思い切ってエントリーしたい",e:"火"},{t:"情報の幅を広げて良い情報源を見つけたい",e:"木"},{t:"感情に流されずルールを徹底したい",e:"土"},{t:"判断の根拠をもっとしっかり持ちたい",e:"金"}]}
+];
+
+const JIKKAN=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const JIKKAN_YOMI=["きのえ","きのと","ひのえ","ひのと","つちのえ","つちのと","かのえ","かのと","みずのえ","みずのと"];
+const JIKKAN_EL=["木","木","火","火","土","土","金","金","水","水"];
+const JIKKAN_DESC=["大樹の気質。真っ直ぐで力強いリーダー気質。一度決めたら最後までやり抜く信念の持ち主。投資では確信銘柄を長期で持つスタイルが合う。頑固さが損切りの遅れにつながることも。「曲げない強さ」を「見直す勇気」と両立させれば最強。","草花の気質。しなやかで柔軟、環境に順応する力。芯はしっかりしつつ協調性が高い。投資では相場に合わせて戦略を変える適応型。複数手法を使い分ける器用さが武器。","太陽の気質。明るくエネルギッシュで周囲を巻き込む天性のリーダー。投資ではモメンタム型で勢いに乗るのが得意。熱くなると冷静さを失う。一呼吸の冷静さを加えれば無敵。","灯火の気質。繊細で温かく直感が鋭い。場の空気を読む力がある。投資では市場心理を読むのが得意。直感を信じる勇気を持てば類まれな投資家に。","山の気質。どっしりと安定感があり包容力がある。投資では安定株を好み長期で構える。「動かざること山の如し」に「変化を見る目」を加えよう。","畑の気質。面倒見がよく細やかな気配り上手。投資では配当・優待を重視しコツコツ型。「ここぞ」で踏み出す練習を。","刀の気質。切れ味鋭く意志が強い完璧主義者。投資では確信銘柄への集中投資型。「潔さ」を武器にすれば最強。","宝石の気質。繊細で美的感覚に優れ独自の世界観。投資では分析力に優れ見落としが少ない。「不完全でも動く」が成長の鍵。","大河の気質。スケールが大きく自由奔放。投資では大胆な逆張りが得意。「直感＋最低限のルール」が最適。","雨霧の気質。静かで神秘的、観察力と洞察力に優れる。投資では冷静な分析型で他人が見逃す価値を発見。「7割で動く」を合言葉に。"];
+const KUSEI=["一白水星","二黒土星","三碧木星","四緑木星","五黄土星","六白金星","七赤金星","八白土星","九紫火星"];
+const KUSEI_EL=["水","土","木","木","土","金","金","土","火"];
+const KUSEI_DESC=["静かな知性の星。深い思考力で本質に迫る。忍耐強い長期投資向き。","大地の安定の星。堅実で誠実。地道に資産を積み上げる守りの名人。","雷鳴の行動の星。果敢にチャレンジする開拓者。成長株に強い。","風のバランスの星。社交的で人脈が広い。情報収集力が武器。","帝王の意志の星。カリスマ性と独自の投資哲学。","天上の気品の星。大局観でトレンドの流れを読む。","喜楽のセンスの星。タイミングの妙で短期利益を掴む。","革新と山の星。逆張りと新手法の開拓が得意。","太陽の輝きの星。知性と直感で大きなチャンスを掴む。"];
+function calcJikkan(y,m,d){return((Math.floor((new Date(y,m-1,d)-new Date(1924,0,1))/864e5)%10)+10)%10;}
+function calcKusei(y){let s=0,n=y;while(n>0){s+=n%10;n=Math.floor(n/10);}while(s>9){let x=s;s=0;while(x>0){s+=x%10;x=Math.floor(x/10);}}return(11-s+9)%9;}
+function calcSuhi(y,m,d){let s=0,n=y*10000+m*100+d;while(n>0){s+=n%10;n=Math.floor(n/10);}while(s>9){let x=s;s=0;while(x>0){s+=x%10;x=Math.floor(x/10);}}return s;}
+const SUHI={1:"独立心が強い開拓者",2:"直感と協調のバランサー",3:"創造力と独自の視点",4:"堅実と努力の積み上げ型",5:"自由と冒険の適応力",6:"責任感と愛の調和型",7:"探究心と深い分析力",8:"パワーと成功への推進力",9:"理想と人道の両立"};
+
+const FL={"火":"情熱的で一途。好きになったら一直線で相手の心を動かす力がある。燃え上がるのが早い分冷めやすい面も。焦らず長期的な関係を意識して。","土":"安定した愛を築ける。信頼と誠実さで着実に関係を深める。パートナーにとって最も安心できる存在。マンネリには注意。","水":"相手の気持ちを繊細に感じ取れる。空気を読む力で居心地の良い存在に。素直さも大切に。","木":"コミュニケーション上手で出会いに恵まれる。「この人」に集中する意識が吉。","金":"慎重で理想が高い。本当に合う人を見極める目がある。「70点でもOK」の気楽さが鍵。"};
+const FM={"火":"攻めの金運。大きな勝負で財を成すタイプ。「使う前に一晩考える」だけで安定する。","土":"堅実な蓄財運。コツコツ貯める力があり気づけば資産が積み上がる。自己投資は惜しまないこと。","水":"流動的な金運。タイミング良く動ける。安定基盤を作った上で勝負すると吉。","木":"人脈から生まれる金運。良い話が入りやすい。最終判断は自分基準で。","金":"計算された金運。無駄を排除し着実にリターンを得る。楽しみへの投資も忘れずに。"};
+const FC={"火":"リーダーシップと行動力で道を切り拓く。新プロジェクト立ち上げに強い。","土":"堅実キャリア。信頼と実績を積み上げ着実に昇進。新環境への挑戦がキャリアを加速。","水":"適応力のキャリア運。「これだけは負けない」軸を1つ作ろう。","木":"人脈とコミュ力で成功するタイプ。協力者に恵まれやすい。","金":"専門性と分析力で評価される。成果アピール力も磨くとさらに飛躍。"};
+const FH={"火":"エネルギーの波が激しい。燃え尽きに注意。睡眠の質が鍵。","土":"規則正しい生活が得意で基礎体力がある。新しい運動習慣を1つ加えよう。","水":"環境変化に敏感。水に関わる活動（温泉・水泳等）が心身の回復に効果的。","木":"人と会うことでエネルギーを得る。定期的な交流が健康の秘訣。","金":"頭を使いすぎて精神的疲労が溜まりやすい。「何も考えない時間」を意識的に。"};
+const FS={"火":"カリスマ性で人を惹きつけるが圧倒することも。「聞く力」で劇的に改善。","土":"信頼と安定感で長い付き合いができる。新しい環境にも飛び込もう。","水":"相手に合わせた対応ができる万能型。弱さを見せる勇気が信頼の鍵。","木":"人間関係の天才。初対面でもすぐ打ち解ける。「深い5人」を意識。","金":"少数精鋭の人間関係を好む。深い信頼を築く力がある。異業種交流が視野を開く。"};
+const FSC={"火":{l:82,m:75,c:80,h:70,s:72},"土":{l:70,m:85,c:75,h:82,s:80},"水":{l:76,m:72,c:78,h:76,s:76},"木":{l:78,m:78,c:82,h:78,s:88},"金":{l:65,m:80,c:72,h:74,s:68}};
+
+const SD={"食料品":{i:"🍙",f:"ディフェンシブの王者",w:"景気に左右されない食の安定需要"},"医薬品":{i:"💊",f:"研究開発型ディフェンシブ",w:"不況に強い。新薬パイプラインが鍵"},"化学":{i:"⚗️",f:"素材のイノベーター",w:"半導体材料・EV素材の先端分野"},"不動産業":{i:"🏢",f:"資産インフレの受益者",w:"都心再開発と金利動向"},"銀行業":{i:"🏦",f:"金利上昇の恩恵",w:"金融政策正常化で収益改善"},"保険業":{i:"🛡️",f:"安定金融",w:"政策株売却で自社株買い"},"証券、商品先物取引業":{i:"📈",f:"相場活況の直接恩恵",w:"市場の盛り上がりが直結"},"その他金融業":{i:"💳",f:"多角化金融",w:"リース・ノンバンク"},"情報・通信業":{i:"💻",f:"デジタル経済の主役",w:"AI・クラウド・SaaS"},"電気機器":{i:"⚡",f:"ハイテクの心臓",w:"半導体装置・電子部品"},"機械":{i:"⚙️",f:"世界の工場を支える",w:"工場自動化・建機"},"サービス業":{i:"🤝",f:"成長セクター",w:"人材・IT"},"小売業":{i:"🛒",f:"消費マインドの鏡",w:"インバウンドと値上げ力"},"卸売業":{i:"🌐",f:"総合商社モデル",w:"資源権益＋事業投資"},"建設業":{i:"🏗️",f:"インフラの礎",w:"国土強靱化・DC建設"},"輸送用機器":{i:"🚗",f:"自動車王国",w:"EV化・自動運転"},"陸運業":{i:"🚃",f:"生活インフラ",w:"運輸＋不動産"},"海運業":{i:"🚢",f:"グローバル物流",w:"コンテナ運賃と為替"},"空運業":{i:"✈️",f:"インバウンド最前線",w:"訪日旅行者数"},"倉庫・運輸関連業":{i:"📦",f:"物流の要",w:"EC物流拡大"},"鉄鋼":{i:"🔩",f:"重厚長大の復活",w:"インフラ・造船需要"},"非鉄金属":{i:"🥇",f:"資源+先端素材",w:"EV・再エネで銅需要増"},"金属製品":{i:"🔧",f:"ニッチトップ",w:"特定市場で圧倒的シェア"},"ガラス・土石製品":{i:"🏺",f:"素材の安定供給",w:"セラミックスのEV・半導体用途"},"繊維製品":{i:"🧵",f:"機能性素材",w:"炭素繊維等"},"パルプ・紙":{i:"📄",f:"包装材",w:"EC拡大で段ボール安定"},"ゴム製品":{i:"🛞",f:"タイヤ世界競争",w:"グローバルシェア"},"石油・石炭製品":{i:"🛢️",f:"エネルギー転換期",w:"原油連動+脱炭素"},"鉱業":{i:"⛏️",f:"資源の源流",w:"資源権益"},"電気・ガス業":{i:"💡",f:"安定インフラ",w:"規制緩和と再エネ"},"水産・農林業":{i:"🐟",f:"自然の恵み",w:"養殖技術"},"精密機器":{i:"🔬",f:"精密の世界",w:"医療機器"},"その他製品":{i:"🎮",f:"ユニーク企業群",w:"ゲーム・文具"}};
+
+const TYPES=[
+{id:"blaze",name:"爆炎の剣闘士",sub:"THE GLADIATOR",emoji:"⚔️🔥",dom:"火",weak:"水",desc:"リスクを恐れず突撃する情熱の戦士。トレンドの初動を本能で嗅ぎ取り、他人が迷っている間に利益を掴む天才的な嗅覚がある。\n\nしかし情熱が裏目に出ると利確が遅れ「あの時売っておけば」を繰り返す。勝率は低くないのに資産が増えないとしたら、1回の大負けで利益を吹き飛ばしているから。\n\nあなたの投資人生は派手な勝ちと悔しい負けの繰り返し。その波の振幅を小さくするだけで才能は正しく開花する。",deep:"必要なのは「撤退力」。①エントリー前に損切りラインを必ず決める ②利確は2回に分ける（半分を早めに確保、残りで夢を追う） ③1日の投資資金上限を決める。この3つだけで劇的に変わる。",style:"モメンタム投資・ブレイクアウト手法。数日〜数週間の短期スイング。3銘柄以内、1銘柄30%まで。",strength:"相場の空気を読む直感力。恐怖の中で動ける勇気",risk:"利確できず利益を吹き飛ばす",advice:"勝てる力は十分。足りないのは『撤退の美学』だけ"},
+{id:"fortress",name:"鉄壁の城塞",sub:"THE FORTRESS",emoji:"🏰🪨",dom:"土",weak:"火",desc:"投資世界における最強の盾。チェックリスト、ルール、リスク管理…やるべきことを淡々と積み上げ含み損にも動じない鋼のメンタル。\n\nあなたは「負けない投資家」の素質がある。しかし「勝つ投資家」にはもう一歩。不完全な情報でも動く勇気。完璧な準備が整う日は永遠に来ない。\n\n「もう少し調べてから」が口癖になっていないか。その一言が最高のエントリーポイントを逃し続けている。",deep:"分析の精度は高い。問題は「期限」がないこと。①分析は3日以内 ②まず総資金5%で ③7割の確信で行動する練習。",style:"高配当バリュー株。5〜8銘柄分散。中長期保有で配当再投資。",strength:"感情に左右されない規律",risk:"分析麻痺でチャンスを逃す",advice:"完璧な銘柄は存在しない。7割で打席に立て"},
+{id:"tide",name:"潮流の策士",sub:"THE STRATEGIST",emoji:"🌊🧠",dom:"水",weak:"土",desc:"変化を読み取る天才。相場の空気が変わった瞬間を誰よりも早く察知し環境変化への適応力は12タイプ中No.1。\n\nしかし適応力が高すぎて軸がブレる。色々な手法を試しては途中で投げ出すパターンに心当たりはないか。\n\n器用貧乏か万能型の達人か。この弱点を克服できるかにかかっている。",deep:"「ホーム」が必要。①1つの手法を3ヶ月続ける ②通用しない環境を定義 ③その時だけ代替手法に。",style:"トレンドフォロー型スイング。1週間〜1ヶ月。環境で手法を分けるが各手法を極めてから。",strength:"どんな相場でも利益を出せる適応力",risk:"手法がコロコロ変わり中途半端",advice:"得意手法を1つ極めれば無敵になれる"},
+{id:"forest",name:"森の共鳴者",sub:"THE NETWORKER",emoji:"🌳💬",dom:"木",weak:"金",desc:"情報感度が12タイプ中トップ。投資仲間のネットワークとSNSリサーチで他人が知らない情報をいち早くキャッチ。\n\n「情報が早い」は本物の武器。しかし情報量が多すぎて判断が鈍る。みんなが買ってるから自分も…は最も陥りやすい罠。\n\n100の情報を集められるのは才能。大事なのは100から重要な3つを選ぶ力。",deep:"①情報ソースに優先順位 ②他人の意見は参考、判断は自分のルールで ③みんなが買ってる時こそ立ち止まる。",style:"テーマ株・イベントドリブン。短期〜中期。SNS議論で精度UP。",strength:"情報収集スピードと人脈",risk:"群集心理で高値掴み",advice:"情報は武器。最後に引き金を引くのは自分のルールだけ"},
+{id:"frost",name:"氷の分析官",sub:"THE ANALYST",emoji:"❄️📊",dom:"金",weak:"木",desc:"データと論理で武装した冷静沈着な分析者。暴落時にも「で、数字は？」と冷静に構えられる希少な存在。\n\nしかし孤独な一匹狼ゆえに視野が狭い。「数字上は正しい」のに儲からない…市場心理を無視しているから。\n\nデータ至上主義に「人の気持ちを読む力」を加えれば無敵。",deep:"①テクニカルも加える ②月1回は仲間と情報交換 ③「市場は短期的には人気投票」を忘れない。",style:"ファンダ×テクニカル。中長期バリュー。決算精読で割安銘柄発掘。",strength:"感情を排除した冷徹な判断力",risk:"市場心理を軽視",advice:"『正しいこと』と『儲かること』は違う"},
+{id:"meteor",name:"流星のハンター",sub:"THE HUNTER",emoji:"☄️🎯",dom:"火",weak:"土",desc:"スピードと嗅覚で獲物を仕留める短期決戦の天才。値動きの変化を瞬時に読み取る反射神経は12タイプ中No.1。\n\nしかし計画性が致命的に不足。資金管理の甘さで利益を全部帳消し。最大の敵は「自分のポジションサイズ」。\n\n大勝ちの翌日に大負けして振り出し。才能は本物。足りないのは資金管理だけ。",deep:"①1回のリスクを総資金2%以内 ②3連敗でその日は終了 ③利益の半分は別口座に。",style:"デイトレ〜短期スイング。出来高急増のモメンタム。リスク厳密管理。",strength:"瞬発力と反射神経",risk:"資金管理ができず振り出し",advice:"スキルは十分。1回2%ルールを守れ"},
+{id:"mountain",name:"不動の大山",sub:"THE MOUNTAIN",emoji:"⛰️💎",dom:"土",weak:"水",desc:"一度決めたら微動だにしない信念の投資家。「買ったら10年」の長期スタイルで日々の値動きに動じない忍耐力。\n\nしかし「長期保有」と「塩漬け」は全く別物。買った理由が崩れた銘柄を「いつか戻る」と持ち続けるのは信念ではなく執着。\n\nポートフォリオが塩漬け株の墓場になっていないか。定期点検が信念を本物にする。",deep:"①四半期に1回、全銘柄の「買った理由」を書き出す ②今も有効か評価 ③理由消滅＝機械的に売る。",style:"長期バイ&ホールド・積立。配当再投資で複利最大化。四半期点検必須。",strength:"時間を味方にする忍耐力",risk:"塩漬けを正当化",advice:"『信念』と『執着』は紙一重。四半期に1回白紙から"},
+{id:"phantom",name:"深淵の幻術師",sub:"THE PHANTOM",emoji:"🌑✨",dom:"水",weak:"火",desc:"相場の裏側を読む洞察力は12タイプ中随一。熱狂時に冷静に一歩引き暴落時に静かに仕込む逆張りの達人。\n\nその冷静さは最大の武器だが最大の弱点。「もう少し待とう」…結局いつも傍観して終わっていないか。\n\n分析力はバフェット級。でもバフェットが偉大なのは「実行する」から。",deep:"①「これだ」と思ったら総資金10%即投入の練習 ②70点で十分 ③見送りもコスト。",style:"逆張りバリュー。暴落局面での段階的買い増し。",strength:"群集心理の逆を突く洞察力",risk:"考えすぎてエントリーできない",advice:"100点のタイミングは来ない。70点で打席に立て"},
+{id:"gale",name:"疾風の伝道師",sub:"THE EVANGELIST",emoji:"🌪️📢",dom:"木",weak:"土",desc:"情報発信力と影響力の投資家。分析を公開し仲間と議論しながら判断を磨くスタイル。\n\n議論で考えが整理され単独では気づけない視点を得られる強み。しかし「フォロワーの前で損切りを見せたくない」SNS特有の罠に注意。\n\n損切りを堂々と公開できる投資家こそ本物。",deep:"①損切りも堂々と公開 ②「分析プロセス」を発信 ③他人と比較しない。",style:"テーマ投資×発信。分析過程を公開する参加型。1〜6ヶ月保有。",strength:"発信力と議論で磨く判断力",risk:"見栄で損切りが遅れる",advice:"損切りを公開できる投資家こそ本物"},
+{id:"steel",name:"鋼鉄の孤狼",sub:"THE LONE WOLF",emoji:"🐺⚙️",dom:"金",weak:"火",desc:"独自ルールを構築し他人の意見に1ミリも流されない孤高の存在。論理的思考と独立心は12タイプ中最高峰。\n\nしかし完璧主義が足を引っ張る。「もっとルールを精密に」…永遠に準備段階から出られない。\n\n完璧なシステムは永遠に完成しない。実戦データなしにシステムは進化しない。",deep:"①60点のルールで小資金から実戦 ②実戦データで修正 ③「改善プロセス」を信じる。",style:"ルールベースの機械的トレード。バックテスト→小資金実戦→改善。",strength:"独立した思考とルール構築力",risk:"完璧主義で永遠に準備中",advice:"60点で実戦を始めて100点を目指せ"},
+{id:"volcano",name:"噴火の錬金術師",sub:"THE ALCHEMIST",emoji:"🌋💫",dom:"火",weak:"金",desc:"圧倒的な行動力とカリスマ性。確信銘柄には全力集中投資。12タイプ中最も「投資家らしい投資家」。\n\n当たれば巨大リターン、外れれば壊滅的損失。その振れ幅があなたの投資人生の物語。\n\nしかし根拠が「なんとなくイケる」では長く勝てない。直感は武器。裏付ける数字があるだけで勝率が劇的に変わる。",deep:"①買う前に「売上伸びてるか」「利益出てるか」の2つだけ確認 ②確信度5段階で5以外は資金を抑える ③月1回振り返り。",style:"集中投資×モメンタム。確信銘柄に30%まで。業績チェック義務化。",strength:"迷いなく大きく張れる胆力",risk:"根拠なき自信で大損失",advice:"直感+数字の二刀流。『イケる』を『なぜ』に変えろ"},
+{id:"garden",name:"大地の庭師",sub:"THE GARDENER",emoji:"🌱🏡",dom:"土",weak:"木",desc:"種を蒔いてじっくり育てる達人。配当再投資、積立でコツコツ。派手さはないが10年後最も豊かなタイプ。\n\nしかし情報に疎く世界の大きな変化を見逃しがち。AI革命やエネルギー転換に気づいた時には遅すぎた…ということも。\n\nあなたのスタイルは実は最強。「放置」ではなく「管理された長期投資」にアップデートしよう。",deep:"①年2回見直し日を決める ②大きなトレンドにアンテナを ③月1回は投資情報に触れる時間を。",style:"インデックス積立+高配当株。コア80%+サテライト20%。年2回リバランス。",strength:"時間を味方にする継続力",risk:"大きなトレンドを見逃す",advice:"あなたのスタイルが実は最強。年2回だけ世界を見渡せ"}
+];
+
+function hs(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return Math.abs(h);}
+const EL_N={"火":"火（攻撃性）","水":"水（柔軟性）","土":"土（計画性）","木":"木（情報力）","金":"金（分析力）"};
+const elC={"火":"#ff6b6b","土":"#f4a261","水":"#4ecdc4","木":"#7bc67e","金":"#a78bfa"};
+
+function calcResult(answers,name,blood,bd,num){
+  const sc={火:0,土:0,水:0,木:0,金:0};
+  answers.forEach((ci,qi)=>{if(QS[qi])sc[QS[qi].o[ci].e]+=3;});
+  let bdInfo=null;
+  if(bd){const[y,m,d]=bd.split("-").map(Number);const ji=calcJikkan(y,m,d),ku=calcKusei(y),su=calcSuhi(y,m,d);sc[JIKKAN_EL[ji]]+=4;sc[KUSEI_EL[ku]]+=3;bdInfo={jikkan:ji,kusei:ku,suhi:su};}
+  const bloodEl={"A":"土","B":"火","O":"木","AB":"金"};if(blood&&bloodEl[blood])sc[bloodEl[blood]]+=2;
+  const total=Object.values(sc).reduce((a,b)=>a+b,1);
+  const scores={};["火","土","水","木","金"].forEach(e=>{scores[e]=Math.round((sc[e]/total)*100);});
+  const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const dom=sorted[0][0],weak=sorted[4][0],sub2=sorted[1][0];
+  let type=TYPES.find(t=>t.dom===dom&&t.weak===weak)||TYPES.find(t=>t.dom===dom)||TYPES[0];
+  const seed=hs(name+(bd||"")+num+blood+answers.join(""));
+  const poolN=ST.filter(s=>(EL_SEC[weak]||[]).includes(s.sc));
+  const poolD=ST.filter(s=>(EL_SEC[dom]||[]).includes(s.sc));
+  const poolO=ST.filter(s=>!(EL_SEC[weak]||[]).includes(s.sc)&&!(EL_SEC[dom]||[]).includes(s.sc));
+  const pk=(p,o)=>p.length?p[(seed+o)%p.length]:ST[(seed+o)%ST.length];
+  const fsc=FSC[dom]||FSC["水"];const subSc=FSC[sub2]||FSC["水"];
+  const fortunes={love:{sc:Math.round(fsc.l*.7+subSc.l*.3),t:FL[dom]},money:{sc:Math.round(fsc.m*.7+subSc.m*.3),t:FM[dom]},career:{sc:Math.round(fsc.c*.7+subSc.c*.3),t:FC[dom]},health:{sc:Math.round(fsc.h*.7+subSc.h*.3),t:FH[dom]},social:{sc:Math.round(fsc.s*.7+subSc.s*.3),t:FS[dom]}};
+  const ov=Math.round(Object.values(fortunes).reduce((a,f)=>a+f.sc,0)/5);
+  fortunes.overall={sc:ov,t:ov>=80?"非常に強い運気。自信を持って進め。":ov>=70?"安定した運気。堅実に行けば良い結果が出る。":"伸びしろのある運気。弱点を意識すれば大きく飛躍できる。"};
+  return{type,scores,dom,weak,sub2,bdInfo,name,blood,bd,fortunes,dest:pk(poolN,1),g1:pk(poolN,seed%50+13),g2:pk(poolD,seed%30+7),lk:pk(poolO,seed%70+41),wn:pk(poolD,seed%40+99)};
+}
+
+// SVG Donut
+function Donut({scores}){
+  const data=[{k:"火",co:"#ff6b6b"},{k:"土",co:"#f4a261"},{k:"水",co:"#4ecdc4"},{k:"木",co:"#7bc67e"},{k:"金",co:"#a78bfa"}];
+  const R=80,r2=50,cx=100,cy=100;let ang=-Math.PI/2;
+  const paths=data.map(d=>{const pct=scores[d.k]||1;const a=pct/100*Math.PI*2-0.04;
+    const x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang);const x2=cx+R*Math.cos(ang+a),y2=cy+R*Math.sin(ang+a);
+    const x3=cx+r2*Math.cos(ang+a),y3=cy+r2*Math.sin(ang+a);const x4=cx+r2*Math.cos(ang),y4=cy+r2*Math.sin(ang);
+    const lg=a>Math.PI?1:0;const path=`M${x1},${y1} A${R},${R} 0 ${lg} 1 ${x2},${y2} L${x3},${y3} A${r2},${r2} 0 ${lg} 0 ${x4},${y4} Z`;
+    ang+=a+0.04;return{...d,path,pct};});
+  const domEl=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0];
+  return(<svg viewBox="0 0 200 200" style={{width:"100%",maxWidth:200,display:"block",margin:"0 auto"}}>
+    {paths.map((p,i)=><path key={i} d={p.path} fill={p.co} opacity={0.85}/>)}
+    <text x={cx} y={cy-4} textAnchor="middle" fill={elC[domEl[0]]} fontSize="18" fontWeight="700" fontFamily="'Shippori Mincho',serif">{domEl[0]}</text>
+    <text x={cx} y={cy+12} textAnchor="middle" fill="rgba(255,255,255,.4)" fontSize="8" fontFamily="'IBM Plex Mono',monospace">DOMINANT</text>
+  </svg>);
+}
+
+function App(){
+  const[ph,setPh]=useState("input");const[fm,setFm]=useState({name:"",bd:"",blood:"",num:""});
+  const[qi,setQi]=useState(0);const[ans,setAns]=useState([]);const[res,setRes]=useState(null);
+  const[copied,setCopied]=useState(false);const[anim,setAnim]=useState(false);
+  const _F="'Shippori Mincho',serif",SF="'Zen Kaku Gothic New',sans-serif",MF="'IBM Plex Mono',monospace";
+  const gd="#c9a84c",gg="linear-gradient(135deg,#c9a84c,#f0d78c,#c9a84c)",bg="#0c0a14",cb="rgba(255,255,255,.025)",bdr="rgba(201,168,76,.2)",dm="rgba(255,255,255,.55)";
+  const ok=fm.name&&fm.blood&&fm.num&&fm.bd;
+  const GS=`@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;700&family=IBM+Plex+Mono:wght@400;600&display=swap');@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px rgba(201,168,76,.3))}50%{filter:drop-shadow(0 0 16px rgba(201,168,76,.5))}}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes cp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}@keyframes sp{to{transform:rotate(360deg)}}@keyframes pl{0%,100%{opacity:.4}50%{opacity:1}}input:focus{border-color:rgba(201,168,76,.5)!important}input::placeholder{color:rgba(255,255,255,.2)}*{box-sizing:border-box;margin:0;padding:0}body{margin:0}`;
+  const startQuiz=()=>{setAns([]);setQi(0);setPh("quiz");};
+  const answer=v=>{setAnim(true);const na=[...ans,v];setTimeout(()=>{setAns(na);if(na.length>=QS.length){setPh("loading");setTimeout(()=>{setRes(calcResult(na,fm.name,fm.blood,fm.bd,fm.num));setPh("result");},2500);}else setQi(qi+1);setAnim(false);},280);};
+  const shareX=()=>{if(!res)return;window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(`🔮銘柄占い\n\n${res.type.emoji} ${res.type.name}\n本命銘柄：${res.dest.c} ${res.dest.n}\n総合運：${res.fortunes.overall.sc}点\n\n20問で投資家DNAを暴く👇\n${location?.href||""}\n\nby @TradeTarzan`)}`,"_blank");};
+  const copyResult=()=>{if(!res)return;const r=res;navigator.clipboard.writeText(`🔮銘柄占い鑑定書 by @TradeTarzan\n${"─".repeat(30)}\n【${r.name}様】${r.blood}型 ${r.bd}\n■ ${r.type.emoji} ${r.type.name}\n■ 五行: 🔥${r.scores.火}% 🪨${r.scores.土}% 💧${r.scores.水}% 🌳${r.scores.木}% ⚔️${r.scores.金}%\n■ 本命: ${r.dest.c} ${r.dest.n}\n■ 総合運: ${r.fortunes.overall.sc}\n■ ${r.type.advice}\n※エンタメです。投資助言ではありません。`).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),3e3);});};
+
+  if(ph==="input")return(
+    <div style={{minHeight:"100dvh",background:bg,color:"#fff"}}><style>{GS}</style>
+      <div style={{maxWidth:480,margin:"0 auto",padding:"40px 20px"}}>
+        <div style={{textAlign:"center",marginBottom:36}}>
+          <a href="https://x.com/TradeTarzan" target="_blank" rel="noopener" style={{fontFamily:MF,fontSize:10,letterSpacing:4,color:dm,marginBottom:14,textDecoration:"none",display:"block"}}>by <span style={{color:gd}}>@TradeTarzan</span></a>
+          <div style={{fontSize:44,marginBottom:10,animation:"glow 3s ease-in-out infinite"}}>🔮</div>
+          <h1 style={{fontFamily:_F,fontSize:28,fontWeight:800,background:gg,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>銘柄占い</h1>
+          <p style={{fontFamily:SF,fontSize:13,color:"#fff",marginTop:6}}>投資家タイプ診断 × 運命の銘柄</p>
+          <p style={{fontFamily:SF,fontSize:11,color:dm,marginTop:8,lineHeight:1.8}}>20の投資シーンに答えるだけで<br/>あなたの投資家DNAと運命の銘柄がわかる</p></div>
+        <div style={{display:"flex",flexDirection:"column",gap:18}}>
+          <div><label style={{fontFamily:_F,fontSize:12,color:gd,display:"block",marginBottom:6}}>御名前 <span style={{color:"#ff6b9d",fontSize:10}}>*</span></label><input value={fm.name} onChange={e=>setFm({...fm,name:e.target.value})} placeholder="名前を入力" style={{width:"100%",background:cb,border:`1px solid ${bdr}`,borderRadius:8,padding:"12px 14px",color:"#fff",fontSize:16,fontFamily:_F,outline:"none"}}/></div>
+          <div><label style={{fontFamily:_F,fontSize:12,color:gd,display:"block",marginBottom:6}}>生年月日 <span style={{color:"#ff6b9d",fontSize:10}}>*</span></label><input type="date" value={fm.bd} onChange={e=>setFm({...fm,bd:e.target.value})} style={{width:"100%",background:cb,border:`1px solid ${bdr}`,borderRadius:8,padding:"12px 14px",color:"#fff",fontSize:15,fontFamily:SF,outline:"none",colorScheme:"dark"}}/></div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+            <div><label style={{fontFamily:_F,fontSize:12,color:gd,display:"block",marginBottom:6}}>血液型 <span style={{color:"#ff6b9d",fontSize:10}}>*</span></label><div style={{display:"flex",gap:5}}>{"A,B,O,AB".split(",").map(b=><button key={b} onClick={()=>setFm({...fm,blood:b})} style={{flex:1,padding:"9px 2px",borderRadius:8,border:`1px solid ${fm.blood===b?"rgba(201,168,76,.6)":bdr}`,background:fm.blood===b?"rgba(201,168,76,.1)":cb,color:fm.blood===b?gd:dm,fontFamily:MF,fontSize:13,fontWeight:600,cursor:"pointer"}}>{b}</button>)}</div></div>
+            <div><label style={{fontFamily:_F,fontSize:12,color:gd,display:"block",marginBottom:6}}>好きな数字 <span style={{color:"#ff6b9d",fontSize:10}}>*</span></label><input type="number" value={fm.num} onChange={e=>setFm({...fm,num:e.target.value})} placeholder="直感で" style={{width:"100%",background:cb,border:`1px solid ${bdr}`,borderRadius:8,padding:"9px 14px",color:"#fff",fontSize:16,fontFamily:MF,outline:"none"}}/></div></div>
+          <button onClick={startQuiz} disabled={!ok} style={{width:"100%",padding:"14px",borderRadius:10,border:"none",cursor:ok?"pointer":"default",background:ok?gg:"rgba(255,255,255,.05)",color:ok?"#0c0a14":"rgba(255,255,255,.2)",fontFamily:_F,fontSize:17,fontWeight:700,letterSpacing:4,opacity:ok?1:.5,marginTop:6}}>診 断 開 始</button>
+          <p style={{fontFamily:SF,fontSize:10,color:"rgba(255,255,255,.25)",textAlign:"center"}}>※エンタメです。投資助言ではありません</p></div></div></div>);
+
+  if(ph==="quiz"){const q=QS[qi];if(!q)return null;const pct=Math.round(((qi+1)/QS.length)*100);return(
+    <div style={{minHeight:"100dvh",background:bg,color:"#fff"}}><style>{GS}</style>
+      <div style={{maxWidth:480,margin:"0 auto",padding:"16px 16px 32px"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+          <span style={{fontFamily:MF,fontSize:12,color:gd}}>{qi+1}/{QS.length}</span>
+          <span style={{fontFamily:SF,fontSize:10,color:dm,background:"rgba(255,255,255,.04)",padding:"3px 8px",borderRadius:10}}>{q.cat}</span></div>
+        <div style={{width:"100%",height:3,background:"rgba(255,255,255,.06)",borderRadius:2,marginBottom:20}}>
+          <div style={{width:`${pct}%`,height:"100%",background:gg,borderRadius:2,transition:"width .3s"}}/></div>
+        <div key={qi} style={{opacity:anim?0:1,transition:"opacity .25s",animation:"fadeIn .3s ease"}}>
+          <h2 style={{fontFamily:_F,fontSize:17,fontWeight:700,color:"#fff",lineHeight:1.7,marginBottom:18}}>{q.q}</h2>
+          <div style={{display:"flex",flexDirection:"column",gap:7}}>
+            {q.o.map((opt,i)=><button key={i} onClick={()=>answer(i)} style={{width:"100%",padding:"13px 14px",borderRadius:10,border:`1px solid ${bdr}`,background:cb,color:"#fff",fontFamily:SF,fontSize:13,textAlign:"left",cursor:"pointer",lineHeight:1.6,display:"flex",alignItems:"flex-start",gap:8,WebkitTapHighlightColor:"transparent"}}
+              onMouseOver={e=>{e.currentTarget.style.borderColor="rgba(201,168,76,.5)";e.currentTarget.style.background="rgba(201,168,76,.06)"}}
+              onMouseOut={e=>{e.currentTarget.style.borderColor=bdr;e.currentTarget.style.background=cb}}>
+              <span style={{fontFamily:MF,fontSize:10,color:gd,flexShrink:0,width:16,paddingTop:2}}>{String.fromCharCode(65+i)}</span><span>{opt.t}</span></button>)}</div></div></div></div>);}
+
+  if(ph==="loading")return(
+    <div style={{minHeight:"100dvh",background:bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}><style>{GS}</style>
+      <div style={{fontSize:72,animation:"cp 2s infinite",marginBottom:28}}>🔮</div>
+      <div style={{width:36,height:36,border:"2px solid rgba(201,168,76,.2)",borderTopColor:gd,borderRadius:"50%",animation:"sp 1s linear infinite",marginBottom:24}}/>
+      <p style={{fontFamily:_F,fontSize:16,color:gd,animation:"pl 2s infinite"}}>命式と五行を鑑定中...</p></div>);
+
+  if(!res)return null;const r=res;
+  const B=({children,s})=><div style={{background:cb,border:`1px solid ${bdr}`,borderRadius:12,padding:"20px 16px",marginBottom:12,...s}}>{children}</div>;
+  const Tt=({children,sub})=><div style={{marginBottom:14}}><h3 style={{fontFamily:_F,fontSize:15,fontWeight:700,color:gd,letterSpacing:2}}>{children}</h3>{sub&&<div style={{fontFamily:MF,fontSize:9,color:dm,marginTop:2}}>{sub}</div>}<div style={{width:30,height:1,background:gg,marginTop:6,opacity:.4}}/></div>;
+  const FBar=({label,emoji,f,co})=><div style={{marginBottom:14}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}><span style={{fontFamily:SF,fontSize:13,color:"rgba(255,255,255,.8)"}}>{emoji} {label}</span><span style={{fontFamily:MF,fontSize:16,fontWeight:600,color:co}}>{f.sc}</span></div><div style={{width:"100%",height:4,background:"rgba(255,255,255,.06)",borderRadius:2,marginBottom:6}}><div style={{width:`${f.sc}%`,height:"100%",background:`linear-gradient(90deg,${co}88,${co})`,borderRadius:2}}/></div><p style={{fontFamily:SF,fontSize:11,color:"rgba(255,255,255,.6)",lineHeight:1.8}}>{f.t}</p></div>;
+  const SCard=({stock,label,color,comment})=>{const d=SD[stock.sc]||{i:"📊",f:"注目",w:"バランスを整える"};return(<B s={{borderColor:`${color}33`}}><div style={{fontFamily:_F,fontSize:10,color,letterSpacing:2,marginBottom:8}}>{label}</div><div style={{display:"flex",alignItems:"baseline",gap:6,flexWrap:"wrap",marginBottom:4}}><span style={{fontFamily:MF,fontSize:22,fontWeight:600,color}}>{stock.c}</span><span style={{fontFamily:_F,fontSize:15,fontWeight:600,color:"#fff"}}>{stock.n}</span></div><div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:8}}><span style={{padding:"2px 7px",borderRadius:10,background:"rgba(255,255,255,.04)",fontFamily:SF,fontSize:10,color:dm}}>{stock.sc}</span><span style={{padding:"2px 7px",borderRadius:10,background:`${color}11`,border:`1px solid ${color}33`,fontFamily:SF,fontSize:10,color}}>{d.i} {d.f}</span></div><p style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.78)",lineHeight:2,marginBottom:8}}>{comment}</p><div style={{padding:8,background:"rgba(255,255,255,.02)",borderRadius:6,borderLeft:`2px solid ${color}44`}}><p style={{fontFamily:SF,fontSize:11,color:"rgba(255,255,255,.6)",lineHeight:1.8}}><span style={{color,fontWeight:600}}>セクター：</span>{d.w}</p></div></B>);};
+
+  const mkS=()=>{const ji=r.bdInfo?JIKKAN[r.bdInfo.jikkan]+"（"+JIKKAN_YOMI[r.bdInfo.jikkan]+"）":"";const ku=r.bdInfo?KUSEI[r.bdInfo.kusei]:"";
+    return `${r.name}様の鑑定結果を総括します。\n\n20問の投資シーン診断から浮かび上がったあなたの投資家DNAは「${r.type.name}」。${r.type.desc.split("\n\n")[0]}\n\n五行バランスでは${EL_N[r.dom]}が最も強く（${r.scores[r.dom]}%）、${EL_N[r.weak]}が最も弱い（${r.scores[r.weak]}%）。これは${r.dom==="火"?"攻撃力に優れる一方で柔軟な対応力に課題":r.dom==="土"?"堅実さと規律に優れる一方で果敢な行動力に課題":r.dom==="水"?"環境適応力に優れる一方で一貫した計画性に課題":r.dom==="木"?"情報収集と人脈構築に優れる一方で冷静な分析力に課題":"分析力と冷静さに優れる一方で周囲との情報共有に課題"}があることを示しています。\n\n${r.bdInfo?`命式を見ると、十干は${ji}。${JIKKAN_DESC[r.bdInfo.jikkan].split("。")[0]}。九星は${ku}で、${KUSEI_DESC[r.bdInfo.kusei].split("。")[0]}。ソウルナンバーは${r.bdInfo.suhi}で「${SUHI[r.bdInfo.suhi]}」の資質を持っています。この命式と投資シーン診断を重ね合わせると、あなたの投資家としての本質がより鮮明になります。\n\n`:""
+    }運命の本命銘柄として${r.dest.c}（${r.dest.n}）が選ばれました。${r.dest.sc}セクターは${EL_N[r.weak]}のエネルギーを持ち、不足属性を補完します。この銘柄を通じて「${r.type.risk}」という弱点が緩和され、投資家としてのバランスが整うでしょう。\n\n守護銘柄・陰の${r.g1.c}（${r.g1.n}）は、迷った時に立ち返るべき原点。守護銘柄・陽の${r.g2.c}（${r.g2.n}）は、あなたの武器「${r.type.strength}」をさらに増幅させる存在です。\n\nラッキー銘柄${r.lk.c}（${r.lk.n}）は普段見ないセクターからの意外な出会い。視野を広げるきっかけに。注意銘柄${r.wn.c}（${r.wn.n}）は得意属性が強すぎて判断が偏りやすい領域。飛びつき買いに注意してください。\n\n最後に一言。${r.type.advice}。\n\nこの鑑定が、${r.name}様の投資人生に新しい視点をもたらすことを願っています。`;};
+
+  return(
+    <div style={{minHeight:"100dvh",background:bg,color:"#fff"}}><style>{GS}</style>
+      <div style={{maxWidth:480,margin:"0 auto",padding:"24px 14px"}}>
+        <div style={{textAlign:"center",marginBottom:24,padding:"24px 14px",background:cb,border:`1px solid ${bdr}`,borderRadius:14}}>
+          <a href="https://x.com/TradeTarzan" target="_blank" rel="noopener" style={{fontFamily:MF,fontSize:10,letterSpacing:4,color:dm,marginBottom:10,textDecoration:"none",display:"block"}}>by <span style={{color:gd}}>@TradeTarzan</span></a>
+          <div style={{fontSize:36,marginBottom:6}}>🔮</div>
+          <h1 style={{fontFamily:_F,fontSize:22,fontWeight:800,background:gg,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>銘柄占い 鑑定書</h1>
+          <div style={{width:40,height:1,background:gg,margin:"10px auto",opacity:.5}}/>
+          <div style={{fontFamily:_F,fontSize:16,fontWeight:600,color:"#fff"}}>{r.name} 様</div>
+          <div style={{fontFamily:SF,fontSize:11,color:dm,marginTop:3}}>{r.blood}型 ・ {r.bd} ・ {new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"})}鑑定</div></div>
+
+        {r.bdInfo&&<B><Tt sub="BIRTH CHART">命式鑑定</Tt>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:14}}>
+            <div style={{textAlign:"center",padding:10,background:"rgba(255,255,255,.02)",borderRadius:8,border:`1px solid ${elC[JIKKAN_EL[r.bdInfo.jikkan]]}33`}}><div style={{fontFamily:SF,fontSize:9,color:dm,marginBottom:3}}>十干</div><div style={{fontFamily:_F,fontSize:18,fontWeight:700,color:elC[JIKKAN_EL[r.bdInfo.jikkan]]}}>{JIKKAN[r.bdInfo.jikkan]}</div><div style={{fontFamily:SF,fontSize:9,color:dm}}>{JIKKAN_YOMI[r.bdInfo.jikkan]}</div></div>
+            <div style={{textAlign:"center",padding:10,background:"rgba(255,255,255,.02)",borderRadius:8,border:`1px solid ${elC[KUSEI_EL[r.bdInfo.kusei]]}33`}}><div style={{fontFamily:SF,fontSize:9,color:dm,marginBottom:3}}>九星</div><div style={{fontFamily:_F,fontSize:13,fontWeight:700,color:elC[KUSEI_EL[r.bdInfo.kusei]]}}>{KUSEI[r.bdInfo.kusei]}</div></div>
+            <div style={{textAlign:"center",padding:10,background:"rgba(255,255,255,.02)",borderRadius:8,border:`1px solid ${gd}33`}}><div style={{fontFamily:SF,fontSize:9,color:dm,marginBottom:3}}>数秘</div><div style={{fontFamily:MF,fontSize:22,fontWeight:600,color:gd}}>{r.bdInfo.suhi}</div></div></div>
+          <div style={{padding:12,background:"rgba(201,168,76,.03)",borderRadius:8}}>
+            <p style={{fontFamily:_F,fontSize:11,color:gd,marginBottom:4}}>【十干】{JIKKAN[r.bdInfo.jikkan]}（{JIKKAN_YOMI[r.bdInfo.jikkan]}）</p>
+            <p style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.75)",lineHeight:2,marginBottom:12}}>{JIKKAN_DESC[r.bdInfo.jikkan]}</p>
+            <p style={{fontFamily:_F,fontSize:11,color:gd,marginBottom:4}}>【九星】{KUSEI[r.bdInfo.kusei]}</p>
+            <p style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.75)",lineHeight:2,marginBottom:12}}>{KUSEI_DESC[r.bdInfo.kusei]}</p>
+            <p style={{fontFamily:_F,fontSize:11,color:gd,marginBottom:4}}>【数秘】ソウルナンバー {r.bdInfo.suhi}</p>
+            <p style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.75)",lineHeight:2}}>{SUHI[r.bdInfo.suhi]||"独自の道を歩む個性派"}</p></div></B>}
+
+        <B s={{textAlign:"center",padding:"24px 16px"}}><div style={{fontFamily:MF,fontSize:9,color:dm,letterSpacing:3,marginBottom:4}}>YOUR INVESTOR TYPE</div>
+          <div style={{fontSize:48,marginBottom:4}}>{r.type.emoji}</div>
+          <h2 style={{fontFamily:_F,fontSize:22,fontWeight:800,color:"#fff"}}>{r.type.name}</h2>
+          <div style={{fontFamily:MF,fontSize:10,color:gd,letterSpacing:3,marginBottom:14}}>{r.type.sub}</div>
+          <div style={{textAlign:"left"}}>{r.type.desc.split("\n\n").map((p,i)=><p key={i} style={{fontFamily:SF,fontSize:13,color:"rgba(255,255,255,.8)",lineHeight:2,marginBottom:10}}>{p}</p>)}</div>
+          <div style={{padding:12,background:"rgba(201,168,76,.04)",border:`1px solid ${bdr}`,borderRadius:10,textAlign:"left",marginBottom:12}}><div style={{fontFamily:_F,fontSize:11,color:gd,marginBottom:5}}>🔍 深層分析と改善策</div><p style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.7)",lineHeight:2}}>{r.type.deep}</p></div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}}>
+            <div style={{padding:10,background:"rgba(78,205,196,.04)",border:"1px solid rgba(78,205,196,.12)",borderRadius:8,textAlign:"left"}}><div style={{fontFamily:_F,fontSize:10,color:"#4ecdc4",marginBottom:3}}>💪 強み</div><div style={{fontFamily:SF,fontSize:11,color:"rgba(255,255,255,.7)",lineHeight:1.7}}>{r.type.strength}</div></div>
+            <div style={{padding:10,background:"rgba(255,107,157,.04)",border:"1px solid rgba(255,107,157,.12)",borderRadius:8,textAlign:"left"}}><div style={{fontFamily:_F,fontSize:10,color:"#ff6b9d",marginBottom:3}}>⚠️ リスク</div><div style={{fontFamily:SF,fontSize:11,color:"rgba(255,255,255,.7)",lineHeight:1.7}}>{r.type.risk}</div></div></div>
+          <div style={{padding:12,background:"rgba(255,215,0,.04)",border:"1px solid rgba(255,215,0,.12)",borderRadius:10,textAlign:"left"}}><div style={{fontFamily:_F,fontSize:11,color:"#ffd700",marginBottom:4}}>💬 アドバイス</div><p style={{fontFamily:SF,fontSize:13,color:"rgba(255,255,255,.85)",lineHeight:2,fontWeight:600}}>{r.type.advice}</p></div></B>
+
+        <B><Tt sub="STYLE">推奨トレードスタイル</Tt><p style={{fontFamily:SF,fontSize:13,color:"rgba(255,255,255,.8)",lineHeight:2}}>{r.type.style}</p></B>
+
+        <B><Tt sub="FIVE ELEMENTS">五行バランス</Tt>
+          <Donut scores={r.scores}/>
+          <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:8,marginTop:12}}>
+            {[{k:"火",n:"🔥攻撃性"},{k:"土",n:"🪨計画性"},{k:"水",n:"💧柔軟性"},{k:"木",n:"🌳情報力"},{k:"金",n:"⚔️分析力"}].map(d=><div key={d.k} style={{display:"flex",alignItems:"center",gap:4}}><div style={{width:8,height:8,borderRadius:2,background:elC[d.k]}}/><span style={{fontFamily:SF,fontSize:11,color:"rgba(255,255,255,.7)"}}>{d.n}</span><span style={{fontFamily:MF,fontSize:11,fontWeight:600,color:elC[d.k]}}>{r.scores[d.k]}%</span></div>)}</div>
+          <div style={{marginTop:12,padding:10,background:"rgba(201,168,76,.05)",border:`1px solid ${bdr}`,borderRadius:8,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:6}}>
+            <div><span style={{fontFamily:_F,fontSize:11,color:dm}}>得意：</span><span style={{fontFamily:_F,fontSize:13,fontWeight:700,color:elC[r.dom]}}>{EL_N[r.dom]}</span></div>
+            <div><span style={{fontFamily:_F,fontSize:11,color:dm}}>不足：</span><span style={{fontFamily:_F,fontSize:13,fontWeight:700,color:elC[r.weak]}}>{EL_N[r.weak]}</span></div></div></B>
+
+        <SCard stock={r.dest} label="✨ 本命銘柄 ─ DESTINY" color="#ffd700" comment={`あなたの命式が導いた運命の一銘柄。${EL_N[r.dom]}が${r.scores[r.dom]}%と突出し${EL_N[r.weak]}が${r.scores[r.weak]}%と不足するあなたに、${r.dest.sc}セクターの持つ${r.weak}のエネルギーがバランスをもたらします。この銘柄を通じて「${r.type.risk}」という弱点が緩和され、投資家としての総合力が引き上がるでしょう。`}/>
+        <SCard stock={r.g1} label="🌙 守護銘柄・陰 ─ SHADOW GUARDIAN" color="#a78bfa" comment={`不足する${EL_N[r.weak]}を静かに補う陰の守護者。投資判断に迷った時、${r.g1.sc}セクターの安定感を思い出してください。このセクターが持つ落ち着きが、冷静さと判断力を取り戻すヒントを与えてくれます。守護銘柄は「買うべき銘柄」ではなく「心のバランスを整える道しるべ」です。`}/>
+        <SCard stock={r.g2} label="☀️ 守護銘柄・陽 ─ LIGHT GUARDIAN" color="#4ecdc4" comment={`得意な${EL_N[r.dom]}をさらに伸ばす陽の守護者。最大の武器「${r.type.strength}」を増幅させるエネルギーを持つ銘柄です。${r.g2.sc}セクターは${r.dom}の属性と共鳴し、あなたの強みが最も活きる領域。ウォッチリストに入れておく価値があります。`}/>
+        <SCard stock={r.lk} label="🎯 ラッキー銘柄 ─ LUCKY ENCOUNTER" color="#ffd700" comment={`普段あなたが目を向けないセクターからの意外な出会い。${r.lk.sc}セクターはあなたの五行バランスには存在しない「第三のエネルギー」を持っています。慣れ親しんだ領域の外にこそ大きなチャンスが眠っていることがあります。新しい投資視点を開くきっかけになるかもしれません。`}/>
+        <SCard stock={r.wn} label="⚠️ 注意銘柄 ─ CAUTION ZONE" color="#ff6b6b" comment={`得意属性${EL_N[r.dom]}が強すぎて判断が偏りやすいセクターの銘柄。${r.wn.sc}は「わかったつもり」になりやすい領域です。自信過剰による飛びつき買いや、根拠のない確信で大きなポジションを取るリスクがあります。このセクターに手を出す時はいつも以上に慎重に。`}/>
+
+        <B><Tt sub="FORTUNE">運勢スコア</Tt>
+          <p style={{fontFamily:SF,fontSize:10,color:dm,lineHeight:1.7,marginBottom:14}}>※20問の投資傾向 × 生年月日の命式 × 血液型から算出</p>
+          <FBar label="恋愛運" emoji="💕" f={r.fortunes.love} co="#ff6b9d"/>
+          <FBar label="金運" emoji="💰" f={r.fortunes.money} co="#ffd700"/>
+          <FBar label="仕事運" emoji="🚀" f={r.fortunes.career} co="#4ecdc4"/>
+          <FBar label="健康運" emoji="🌿" f={r.fortunes.health} co="#7bc67e"/>
+          <FBar label="人間関係" emoji="🤝" f={r.fortunes.social} co="#f4a261"/>
+          <div style={{marginTop:10,padding:12,background:"rgba(167,139,250,.06)",border:"1px solid rgba(167,139,250,.15)",borderRadius:10}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}><span style={{fontFamily:_F,fontSize:14,fontWeight:700,color:"#a78bfa"}}>🌟 総合運</span><span style={{fontFamily:MF,fontSize:22,fontWeight:600,color:"#a78bfa"}}>{r.fortunes.overall.sc}</span></div>
+            <p style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.75)",lineHeight:2}}>{r.fortunes.overall.t}</p></div></B>
+
+        <B><Tt sub="COMPREHENSIVE READING">総括鑑定</Tt><div>{mkS().split("\n\n").map((p,i)=><p key={i} style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.75)",lineHeight:2.1,marginBottom:12}}>{p}</p>)}</div></B>
+
+        <p style={{fontFamily:SF,fontSize:9,color:"rgba(255,255,255,.2)",textAlign:"center",marginBottom:5}}>※エンタメです。投資助言ではありません。</p>
+        <a href="https://x.com/TradeTarzan" target="_blank" rel="noopener" style={{textAlign:"center",fontFamily:MF,fontSize:9,color:"rgba(255,255,255,.15)",letterSpacing:3,marginBottom:14,textDecoration:"none",display:"block"}}>Created by <span style={{color:"rgba(201,168,76,.4)"}}>@TradeTarzan</span></a>
+        <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:10,paddingBottom:36}}>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap",justifyContent:"center"}}>
+            <button onClick={shareX} style={{background:"rgba(0,0,0,.8)",border:"1px solid rgba(255,255,255,.15)",borderRadius:10,padding:"11px 20px",color:"#fff",fontFamily:_F,fontSize:13,fontWeight:700,cursor:"pointer"}}>𝕏 でシェア</button>
+            <button onClick={copyResult} style={{background:copied?"linear-gradient(135deg,#4ecdc4,#44b09e)":gg,border:"none",borderRadius:10,padding:"11px 20px",color:copied?"#fff":"#0c0a14",fontFamily:_F,fontSize:13,fontWeight:700,cursor:"pointer"}}>{copied?"✅ コピー済み":"📋 結果コピー"}</button>
+            <button onClick={()=>{setPh("input");setRes(null);}} style={{background:cb,border:`1px solid ${bdr}`,borderRadius:10,padding:"11px 20px",color:gd,fontFamily:_F,fontSize:13,fontWeight:700,cursor:"pointer"}}>🔮 もう一度</button></div>
+          <a href="https://x.com/TradeTarzan" target="_blank" rel="noopener" style={{fontFamily:SF,fontSize:12,color:"rgba(255,255,255,.4)",textDecoration:"none",padding:"7px 18px",border:"1px solid rgba(255,255,255,.1)",borderRadius:18}}>@TradeTarzan をフォロー ✨</a></div></div></div>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
